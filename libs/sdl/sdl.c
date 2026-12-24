@@ -111,6 +111,10 @@ HL_PRIM bool HL_NAME(init_once)() {
 	// Set the internal windows timer period to 1ms (will give accurate sleep for vsync)
 	timeBeginPeriod(1);
 #	endif
+#ifndef HL_MOBILE
+	SDL_GL_SetAttribute(SDL_GL_CONTEXT_FLAGS,
+		SDL_GL_CONTEXT_FORWARD_COMPATIBLE_FLAG);
+#endif
 	// default GL parameters
 	if (!isGlOptionsSet) {
 #ifdef HL_MOBILE
