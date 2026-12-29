@@ -1,5 +1,6 @@
 /openal/*
 !/openal/android/
+!/openal/win-x64/
 /sdl/*
 !/sdl/android/
-
+!/sdl/win-x64/

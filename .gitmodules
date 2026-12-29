@@ -4,3 +4,6 @@
 [submodule "include/cl-gog-galaxy"]
 	path = include/cl-gog-galaxy
 	url = https://codeberg.org/shinmera/cl-gog-galaxy.git
+[submodule "include/libuv"]
+	path = include/libuv
+	url = https://github.com/libuv/libuv.git

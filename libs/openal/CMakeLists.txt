@@ -4,9 +4,10 @@
     endif()
 
     if(WIN32)
-    find_library(OpenAL_LIBRARY OpenAL32 PATHS ${HDLLS_INCLUDE}/openal/libs/Win64)
-    set(OpenAL_LIBRARY_DLL ${HDLLS_INCLUDE}/openal/bin/Win64/soft_oal.dll)
-    set(OpenAL_INCLUDE_DIR ${HDLLS_INCLUDE}/openal/include)
+    set(OpenAL_PATH ${INCLUDES_BASE_DIR}/openal/win-x64)
+    find_library(OpenAL_LIBRARY OpenAL32 PATHS ${OpenAL_PATH}/libs/Win64)
+    set(OpenAL_LIBRARY_DLL ${OpenAL_PATH}/bin/Win64/soft_oal.dll)
+    set(OpenAL_INCLUDE_DIR ${OpenAL_PATH}/include)
     elseif(ANDROID)
     set(OpenAL_INCLUDE_DIR ${INCLUDES_BASE_DIR}/openal/android/include)
     set(OpenAL_LIBRARY ${INCLUDES_BASE_DIR}/openal/android/lib/arm64-v8a/libopenal.so)

@@ -1,6 +1,6 @@
 
 if(WIN32)
-    set(SDL3_PATH ${HDLLS_INCLUDE}/sdl)
+    set(SDL3_PATH ${INCLUDES_BASE_DIR}/sdl/win-x64)
     set(SDL3_INCLUDE_DIR ${SDL3_PATH}/include)
 
     set(SDL3_DIR ${SDL3_PATH}/cmake)
