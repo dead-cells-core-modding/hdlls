@@ -416,3 +416,10 @@ FodyWeavers.xsd
 *.msix
 *.msm
 *.msp
+
+# Track bundled Windows prebuilt libraries
+!include/sdl/win-x64/lib/x64/
+!include/sdl/win-x64/lib/x64/**
+!include/openal/win-x64/bin/Win64/
+!include/openal/win-x64/bin/Win64/**
+
