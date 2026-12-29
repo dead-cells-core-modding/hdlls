@@ -1,3 +1,5 @@
-﻿
-/openal/
-/sdl/
+/openal/*
+!/openal/android/
+/sdl/*
+!/sdl/android/
+

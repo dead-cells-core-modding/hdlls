@@ -37,6 +37,10 @@ if(WIN32)
             ${INCLUDES_BASE_DIR}/libuv/src/win/winapi.c
             ${INCLUDES_BASE_DIR}/libuv/src/win/winsock.c
     )
+elseif(ANDROID)
+    set(LibUV_LIBRARIES ${INCLUDES_BASE_DIR}/libuv/android/lib/arm64-v8a/libuv.so)
+    set(LibUV_INCLUDE_DIRS ${INCLUDES_BASE_DIR}/libuv/android/include)
+    set(LibUV_FOUND TRUE)
 else()
     # libuv1-dev does not ship CMake config files; find the library and headers directly
     find_library(LibUV_LIBRARIES NAMES uv libuv)
@@ -65,6 +69,20 @@ if(WIN32)
         PRIVATE
         UV_EXPORTS
         BUILDING_UV_SHARED
+    )
+elseif(ANDROID)
+    target_include_directories(uv.hdll
+        PRIVATE
+        ${LibUV_INCLUDE_DIRS}
+    )
+    target_link_libraries(uv.hdll
+        ${LibUV_LIBRARIES}
+    )
+    add_custom_command(
+        TARGET uv.hdll POST_BUILD
+        COMMAND ${CMAKE_COMMAND} -E copy_if_different
+                ${LibUV_LIBRARIES}
+                ${OUTPUT_DIR}/libuv.so
     )
 else()
     target_include_directories(uv.hdll

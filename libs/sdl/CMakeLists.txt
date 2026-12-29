@@ -7,6 +7,10 @@ if(WIN32)
 
     find_package(SDL3 REQUIRED)
 
+elseif(ANDROID)
+    set(SDL3_INCLUDE_DIR ${INCLUDES_BASE_DIR}/sdl/android/include)
+    set(SDL3_ANDROID_LIBRARY ${INCLUDES_BASE_DIR}/sdl/android/lib/arm64-v8a/libSDL3.so)
+
 else()
     find_package(SDL3 REQUIRED)
 endif()
@@ -36,8 +40,14 @@ if(WIN32)
 elseif(ANDROID)
     target_link_libraries(sdl.hdll
         libhl
-        SDL3::SDL3
+        ${SDL3_ANDROID_LIBRARY}
         GLESv3
+    )
+    add_custom_command(
+        TARGET sdl.hdll POST_BUILD
+        COMMAND ${CMAKE_COMMAND} -E copy_if_different
+                ${SDL3_ANDROID_LIBRARY}
+                ${OUTPUT_DIR}/libSDL3.so
     )
 else()
     target_link_libraries(sdl.hdll libhl SDL3::SDL3)
