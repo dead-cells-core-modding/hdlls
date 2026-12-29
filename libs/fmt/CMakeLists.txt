@@ -7,17 +7,20 @@ set(FMT_COMMON
         ${MIKKTSPACE_INCLUDE_DIR}/mikktspace.c
 )
 
-if(WIN32)
+if(WIN32 OR ANDROID)
     set(ZLIB_INCLUDE_DIRS ${INCLUDES_BASE_DIR}/zlib)
     set(PNG_INCLUDE_DIRS ${INCLUDES_BASE_DIR}/png)
     set(VORBIS_INCLUDE_DIR ${INCLUDES_BASE_DIR}/vorbis)
 
-    if(CMAKE_SIZEOF_VOID_P EQUAL 8)
+    if(WIN32 AND CMAKE_SIZEOF_VOID_P EQUAL 8)
         set(TurboJPEG_INCLUDE_DIRS ${INCLUDES_BASE_DIR}/turbojpeg ${INCLUDES_BASE_DIR}/turbojpeg/x64)
         find_library(TurboJPEG_LIBRARIES simd PATHS ${INCLUDES_BASE_DIR}/turbojpeg/x64)
-    else()
+    elseif(WIN32)
         set(TurboJPEG_INCLUDE_DIRS ${INCLUDES_BASE_DIR}/turbojpeg ${INCLUDES_BASE_DIR}/turbojpeg/x86)
         find_library(TurboJPEG_LIBRARIES simd PATHS ${INCLUDES_BASE_DIR}/turbojpeg/x86)
+    else()
+        # Android uses the bundled source-only TurboJPEG (jsimd_none).
+        set(TurboJPEG_INCLUDE_DIRS ${INCLUDES_BASE_DIR}/turbojpeg)
     endif()
 
     add_library(fmt.hdll SHARED
@@ -167,18 +170,31 @@ target_link_libraries(fmt.hdll
     ${OGGVORBIS_LIBRARIES}
 )
 
-hdll_copy_dependency(fmt z)
-hdll_copy_dependency(fmt png)
-hdll_copy_dependency(fmt jpeg)
-hdll_copy_dependency(fmt ogg)
-hdll_copy_dependency(fmt vorbis)
-hdll_copy_dependency(fmt vorbisenc)
-hdll_copy_dependency(fmt vorbisfile)
+if(NOT WIN32 AND NOT ANDROID)
+    hdll_copy_dependency(fmt z)
+    hdll_copy_dependency(fmt png)
+    hdll_copy_dependency(fmt jpeg)
+    hdll_copy_dependency(fmt ogg)
+    hdll_copy_dependency(fmt vorbis)
+    hdll_copy_dependency(fmt vorbisenc)
+    hdll_copy_dependency(fmt vorbisfile)
+endif()
 
 target_compile_definitions(fmt.hdll
     PRIVATE
     ${PNG_DEFINITIONS}
 )
+
+if(ANDROID)
+    # The bundled TurboJPEG sources expect this from the build system.
+    if(CMAKE_SIZEOF_VOID_P EQUAL 8)
+        target_compile_definitions(fmt.hdll PRIVATE SIZEOF_SIZE_T=8)
+    else()
+        target_compile_definitions(fmt.hdll PRIVATE SIZEOF_SIZE_T=4)
+    endif()
+    # The bundled libpng copy does not include the ARM NEON filter sources.
+    target_compile_definitions(fmt.hdll PRIVATE PNG_ARM_NEON_OPT=0)
+endif()
 
 install(
     TARGETS
