@@ -428,6 +428,15 @@ HL_PRIM int HL_NAME(get_screen_height)() {
 	return e != NULL ? e->h : 0;
 }
 
+// Present in the mobile build; frame pacing is left to the caller.
+HL_PRIM void HL_NAME(lock_fps)( int fps ) {
+	(void)fps;
+}
+
+HL_PRIM vbyte *HL_NAME(get_version)() {
+	return (vbyte*)SDL_GetRevision();
+}
+
 HL_PRIM int HL_NAME(get_screen_width_of_window)(SDL_Window* win) {
 	const SDL_DisplayMode *e = SDL_GetCurrentDisplayMode(win != NULL ? SDL_GetDisplayForWindow(win) : 0 );
 	return e->w;
@@ -562,6 +571,8 @@ DEFINE_PRIM(_VOID, quit, _NO_ARG);
 DEFINE_PRIM(_VOID, delay, _I32);
 DEFINE_PRIM(_I32, get_screen_width, _NO_ARG);
 DEFINE_PRIM(_I32, get_screen_height, _NO_ARG);
+DEFINE_PRIM(_VOID, lock_fps, _I32);
+DEFINE_PRIM(_BYTES, get_version, _NO_ARG);
 DEFINE_PRIM(_I32, get_screen_width_of_window, TWIN);
 DEFINE_PRIM(_I32, get_screen_height_of_window, TWIN);
 DEFINE_PRIM(_I32, get_framerate, TWIN);
